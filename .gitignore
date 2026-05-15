@@ -1,0 +1,40 @@
+# Entorno virtual
+venv/
+env/
+ENV/
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Archivos de distribución
+build/
+dist/
+*.egg-info/
+
+# Variables de entorno
+.env
+
+# Archivos estáticos y media
+media/
+staticfiles/
+
+Migraciones
+*/migrations/
+!*/migrations/__init__.py
+
+# VS Code
+.vscode/
+
+
+# Windows
+Thumbs.db
+Desktop.ini
+
+# Archivos temporales
+*.tmp
+*.swp
+
+# Logs
+*.log

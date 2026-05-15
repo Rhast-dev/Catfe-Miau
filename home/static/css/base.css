@@ -1,0 +1,208 @@
+ :root {
+                --espresso:   #2b1d0e;
+                --dark-brown: #3a2410;
+                --caramel:    #6b3f1f;
+                --cream:      #f5eddc;
+                --cream-dark: #ede0c5;
+                --warm-white: #faf6ee;
+                --text-mid:   #5a3e28;
+                --shadow:     rgba(43, 29, 14, 0.15);
+            }
+
+            body {
+                font-family: 'Crimson Pro', Georgia, serif;
+                background: var(--warm-white);
+                color: var(--espresso);
+            }
+
+            /* ── NAVBAR ── */
+            .navbar {
+                background: var(--espresso) !important;
+                padding: 0 24px;
+                min-height: 62px;
+                box-shadow: 0 2px 16px var(--shadow);
+                position: relative;
+            }
+
+            /* Logo/brand on the left */
+            .navbar-brand {
+                display: flex;
+                align-items: center;
+                gap: 10px;
+                text-decoration: none;
+                flex-shrink: 0;
+            }
+
+            .navbar-brand img {
+                width: 38px;
+                height: 38px;
+                border-radius: 50%;
+                object-fit: cover;
+                border: 1.5px solid rgba(245,237,220,0.25);
+            }
+
+            .navbar-brand span {
+                font-family: 'Playfair Display', Georgia, serif;
+                font-style: italic;
+                font-size: 1.25rem;
+                color: var(--cream);
+                letter-spacing: 0.02em;
+            }
+
+            /* Center nav links */
+            .nav-center {
+                position: absolute;
+                left: 50%;
+                transform: translateX(-50%);
+                display: flex;
+                align-items: center;
+                gap: 4px;
+            }
+
+            .nav-center .nav-link {
+                color: rgba(245, 237, 220, 0.72) !important;
+                font-family: 'Crimson Pro', serif;
+                font-size: 0.82rem;
+                font-weight: 500;
+                letter-spacing: 0.18em;
+                text-transform: uppercase;
+                padding: 8px 14px !important;
+                border-radius: 6px;
+                transition: color 0.2s, background 0.2s;
+                position: relative;
+            }
+
+            .nav-center .nav-link::after {
+                content: '';
+                position: absolute;
+                bottom: 4px;
+                left: 14px;
+                right: 14px;
+                height: 1.5px;
+                background: var(--caramel);
+                border-radius: 2px;
+                transform: scaleX(0);
+                transition: transform 0.25s ease;
+            }
+
+            .nav-center .nav-link:hover,
+            .nav-center .nav-link.active {
+                color: var(--cream) !important;
+                background: rgba(245, 237, 220, 0.07);
+            }
+
+            .nav-center .nav-link:hover::after,
+            .nav-center .nav-link.active::after {
+                transform: scaleX(1);
+            }
+
+            /* Right side — user dropdown */
+            .nav-user {
+                margin-left: auto;
+                flex-shrink: 0;
+            }
+
+            .user-btn {
+                background: rgba(245, 237, 220, 0.1);
+                border: 1.5px solid rgba(245, 237, 220, 0.2);
+                border-radius: 50%;
+                width: 38px;
+                height: 38px;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                cursor: pointer;
+                transition: background 0.2s, border-color 0.2s, transform 0.15s;
+                padding: 0;
+            }
+
+            .user-btn:hover,
+            .user-btn.show {
+                background: rgba(245, 237, 220, 0.18);
+                border-color: rgba(245, 237, 220, 0.45);
+                transform: scale(1.06);
+            }
+
+            .user-btn svg {
+                color: var(--cream);
+                width: 19px;
+                height: 19px;
+            }
+
+            /* Dropdown menu */
+            .dropdown-menu {
+                background: var(--warm-white);
+                border: 1px solid var(--cream-dark);
+                border-radius: 10px;
+                box-shadow: 0 8px 32px var(--shadow);
+                padding: 6px;
+                min-width: 170px;
+                margin-top: 8px !important;
+            }
+
+            .dropdown-menu::before {
+                content: '';
+                position: absolute;
+                top: -6px;
+                right: 12px;
+                width: 12px;
+                height: 12px;
+                background: var(--warm-white);
+                border-left: 1px solid var(--cream-dark);
+                border-top: 1px solid var(--cream-dark);
+                transform: rotate(45deg);
+            }
+
+            .dropdown-item {
+                font-family: 'Crimson Pro', serif;
+                font-size: 0.97rem;
+                color: var(--text-mid);
+                padding: 9px 14px;
+                border-radius: 7px;
+                display: flex;
+                align-items: center;
+                gap: 9px;
+                transition: background 0.18s, color 0.18s;
+            }
+
+            .dropdown-item svg {
+                width: 15px;
+                height: 15px;
+                opacity: 0.7;
+                flex-shrink: 0;
+            }
+
+            .dropdown-item:hover {
+                background: var(--cream);
+                color: var(--espresso);
+            }
+
+            .dropdown-divider {
+                border-color: var(--cream-dark);
+                margin: 4px 6px;
+            }
+
+            .dropdown-item.logout {
+                color: #8b3a3a;
+            }
+
+            .dropdown-item.logout:hover {
+                background: #fdf0f0;
+                color: #6b1f1f;
+            }
+
+            /* ── MAIN CONTENT ── */
+            main {
+                padding-top: 32px;
+            }
+
+            /* ── FOOTER ── */
+            footer {
+                margin-top: 64px;
+                padding: 24px;
+                text-align: center;
+                border-top: 1px solid var(--cream-dark);
+                font-size: 0.82rem;
+                color: var(--text-mid);
+                letter-spacing: 0.05em;
+            }

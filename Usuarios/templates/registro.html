@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="es">
+{% load static %}
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <title>
+        Catfe Miau — Registro
+    </title>
+
+    <link rel="stylesheet" href="{% static 'css/usuarios.css' %}">
+
+</head>
+
+<body>
+
+<div class="wrapper">
+
+    <div class="panel-logo">
+
+        <div class="logo-container">
+
+            <img
+                class="logo-img"
+                src="{% static 'src/logo.png' %}"
+                alt="Logo"
+            >
+
+            <span class="tagline">
+                Café & Gatitos · Medellín
+            </span>
+
+        </div>
+
+    </div>
+
+    <div class="panel-login">
+
+        <div class="login-card">
+
+            <div class="welcome-block">
+
+                <span class="welcome-label">
+                    Registro
+                </span>
+
+                <h1 class="welcome-title">
+                    Únete a<br>
+                    <em>Catfe Miau</em>
+                </h1>
+
+                <p class="welcome-subtitle">
+                    Crea tu cuenta para continuar
+                </p>
+
+            </div>
+
+            <div class="divider"></div>
+
+            <form method="post">
+
+                {% csrf_token %}
+
+                {% if messages %}
+                    {% for message in messages %}
+                        <p class="form-error">
+                            {{ message }}
+                        </p>
+                    {% endfor %}
+                {% endif %}
+
+                <div class="form-group">
+
+                    <label>
+                        Nombre
+                    </label>
+
+                    <div class="input-wrap">
+
+                        <input
+                            type="text"
+                            name="nombre"
+                            required
+                        >
+
+                    </div>
+
+                </div>
+
+                <div class="form-group">
+
+                    <label>
+                        Correo
+                    </label>
+
+                    <div class="input-wrap">
+
+                        <input
+                            type="email"
+                            name="email"
+                            required
+                        >
+
+                    </div>
+
+                </div>
+
+                <div class="form-group">
+
+                    <label>
+                        Teléfono
+                    </label>
+
+                    <div class="input-wrap">
+
+                        <input
+                            type="text"
+                            name="telefono"
+                            required
+                        >
+
+                    </div>
+
+                </div>
+
+                <div class="form-group">
+
+                    <label>
+                        Género
+                    </label>
+
+                    <div class="input-wrap">
+
+                        <select name="genero">
+
+                            <option value="masculino">
+                                Masculino
+                            </option>
+
+                            <option value="femenino">
+                                Femenino
+                            </option>
+
+                            <option value="otro">
+                                Otro
+                            </option>
+
+                        </select>
+
+                    </div>
+
+                </div>
+
+                <div class="form-group">
+
+                    <label>
+                        Fecha nacimiento
+                    </label>
+
+                    <div class="input-wrap">
+
+                        <input
+                            type="date"
+                            name="fecha_nacimiento"
+                        >
+
+                    </div>
+
+                </div>
+
+                <div class="form-group">
+
+                    <label>
+                        Contraseña
+                    </label>
+
+                    <div class="input-wrap">
+
+                        <input
+                            type="password"
+                            name="password"
+                            required
+                        >
+
+                    </div>
+
+                </div>
+
+                <button type="submit" class="btn-login">
+                    Registrarme
+                </button>
+
+                <a href="{% url 'Usuarios:login' %}" class="btn-forgot">
+                    Ya tengo cuenta
+                </a>
+
+            </form>
+
+        </div>
+
+    </div>
+
+</div>
+
+</body>
+</html>

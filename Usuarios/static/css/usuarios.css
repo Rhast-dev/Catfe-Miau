@@ -1,0 +1,353 @@
+        *, *::before, *::after {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --espresso:   #2b1d0e;
+            --dark-brown: #3a2410;
+            --caramel:    #6b3f1f;
+            --cream:      #f5eddc;
+            --cream-dark: #ede0c5;
+            --warm-white: #faf6ee;
+            --text-dark:  #2b1d0e;
+            --text-mid:   #5a3e28;
+            --shadow:     rgba(43, 29, 14, 0.18);
+        }
+
+        html, body {
+            height: 100%;
+            font-family: 'Crimson Pro', Georgia, serif;
+            background: var(--cream);
+        }
+
+        .wrapper {
+            display: flex;
+            min-height: 100vh;
+        }
+
+        /* ── LEFT PANEL – LOGO (40%) ── */
+        .panel-logo {
+            width: 40%;
+            background: var(--espresso);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        /* Decorative texture rings */
+        .panel-logo::before,
+        .panel-logo::after {
+            content: '';
+            position: absolute;
+            border-radius: 50%;
+            border: 1px solid rgba(245, 237, 220, 0.06);
+        }
+        .panel-logo::before {
+            width: 520px; height: 520px;
+            top: 50%; left: 50%;
+            transform: translate(-50%, -50%);
+        }
+        .panel-logo::after {
+            width: 720px; height: 720px;
+            top: 50%; left: 50%;
+            transform: translate(-50%, -50%);
+        }
+
+        .logo-container {
+            position: relative;
+            z-index: 2;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 24px;
+            animation: fadeUp 0.9s ease both;
+        }
+
+        .logo-img {
+            width: min(260px, 70%);
+            height: auto;
+            border-radius: 50%;
+            box-shadow: 0 24px 64px rgba(0,0,0,0.45), 0 4px 16px rgba(0,0,0,0.3);
+            transition: transform 0.6s ease, box-shadow 0.6s ease;
+        }
+        .logo-img:hover {
+            transform: scale(1.03) rotate(1deg);
+            box-shadow: 0 32px 80px rgba(0,0,0,0.55), 0 4px 20px rgba(0,0,0,0.3);
+        }
+
+        .tagline {
+            color: rgba(245, 237, 220, 0.55);
+            font-size: 0.85rem;
+            letter-spacing: 0.22em;
+            text-transform: uppercase;
+            font-weight: 300;
+        }
+
+        /* ── RIGHT PANEL – LOGIN (60%) ── */
+        .panel-login {
+            width: 60%;
+            background: var(--warm-white);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 48px 32px;
+            position: relative;
+        }
+
+        /* Subtle grain texture overlay */
+        .panel-login::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.03'/%3E%3C/svg%3E");
+            pointer-events: none;
+        }
+
+        .login-card {
+            width: 100%;
+            max-width: 420px;
+            position: relative;
+            z-index: 1;
+            animation: fadeUp 0.9s 0.15s ease both;
+        }
+
+        /* Welcome heading */
+        .welcome-block {
+            margin-bottom: 40px;
+        }
+
+        .welcome-label {
+            display: block;
+            font-size: 0.78rem;
+            letter-spacing: 0.28em;
+            text-transform: uppercase;
+            color: var(--caramel);
+            margin-bottom: 8px;
+            font-weight: 400;
+        }
+
+        .welcome-title {
+            font-family: 'Playfair Display', Georgia, serif;
+            font-size: clamp(2rem, 3.5vw, 2.8rem);
+            font-weight: 700;
+            color: var(--text-dark);
+            line-height: 1.18;
+        }
+
+        .welcome-title em {
+            font-style: italic;
+            color: var(--caramel);
+        }
+
+        .welcome-subtitle {
+            margin-top: 10px;
+            font-size: 1rem;
+            color: var(--text-mid);
+            font-weight: 300;
+        }
+
+        /* Divider */
+        .divider {
+            width: 48px;
+            height: 2px;
+            background: var(--caramel);
+            border-radius: 2px;
+            margin: 20px 0 32px;
+            opacity: 0.55;
+        }
+
+        /* Form */
+        .form-group {
+            margin-bottom: 22px;
+        }
+
+        label {
+            display: block;
+            font-size: 0.78rem;
+            letter-spacing: 0.18em;
+            text-transform: uppercase;
+            color: var(--text-mid);
+            margin-bottom: 8px;
+            font-weight: 500;
+        }
+
+        .input-wrap {
+            position: relative;
+        }
+
+        .input-wrap svg {
+            position: absolute;
+            left: 14px;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 17px;
+            height: 17px;
+            color: var(--caramel);
+            opacity: 0.7;
+            pointer-events: none;
+            transition: opacity 0.2s;
+        }
+
+        input[type="email"],
+        input[type="password"],
+        input[type="text"],
+        input[type="date"],
+        select {
+            width: 100%;
+            padding: 13px 16px;
+            background: var(--cream);
+            border: 1.5px solid var(--cream-dark);
+            border-radius: 10px;
+            font-family: 'Crimson Pro', serif;
+            font-size: 1.05rem;
+            color: var(--text-dark);
+            outline: none;
+            transition: border-color 0.25s, box-shadow 0.25s, background 0.2s;
+            appearance: none;
+            -webkit-appearance: none;
+            -moz-appearance: none;
+        }
+
+        .input-wrap input[type="email"],
+        .input-wrap input[type="password"] {
+            padding-left: 42px;
+        }
+
+        .input-wrap select {
+            padding-right: 40px;
+            background-image: linear-gradient(45deg, transparent 50%, var(--text-mid) 50%),
+                              linear-gradient(135deg, var(--text-mid) 50%, transparent 50%);
+            background-position: calc(100% - 20px) calc(1.1em), calc(100% - 14px) calc(1.1em);
+            background-size: 6px 6px, 6px 6px;
+            background-repeat: no-repeat;
+        }
+
+        input::placeholder,
+        select {
+            color: rgba(90, 62, 40, 0.4);
+        }
+
+        input[type="email"]:focus,
+        input[type="password"]:focus,
+        input[type="text"]:focus,
+        input[type="date"]:focus,
+        select:focus {
+            border-color: var(--caramel);
+            background: #fff;
+            box-shadow: 0 0 0 3px rgba(107, 63, 31, 0.1);
+        }
+
+        .form-error {
+            color: #8b1d25;
+            background: rgba(139, 29, 37, 0.08);
+            border: 1px solid rgba(139, 29, 37, 0.18);
+            padding: 12px 14px;
+            border-radius: 10px;
+            margin-bottom: 18px;
+            font-size: 0.95rem;
+            line-height: 1.45;
+        }
+
+        input[type="email"]:focus + svg,
+        input[type="password"]:focus + svg {
+            opacity: 1;
+        }
+
+        /* Fix icon layering — icon before input in DOM, use adjacent selector trick via wrapper */
+        .input-wrap input:focus ~ svg { opacity: 1; }
+
+        /* Buttons */
+        .btn-login {
+            width: 100%;
+            padding: 14px 24px;
+            background: var(--espresso);
+            color: var(--cream);
+            border: none;
+            border-radius: 10px;
+            font-family: 'Crimson Pro', serif;
+            font-size: 1.08rem;
+            font-weight: 500;
+            letter-spacing: 0.06em;
+            cursor: pointer;
+            margin-top: 8px;
+            transition: background 0.25s, transform 0.15s, box-shadow 0.25s;
+            box-shadow: 0 4px 18px var(--shadow);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .btn-login::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(135deg, rgba(255,255,255,0.07) 0%, transparent 60%);
+            pointer-events: none;
+        }
+
+        .btn-login:hover {
+            background: var(--dark-brown);
+            transform: translateY(-1px);
+            box-shadow: 0 8px 28px var(--shadow);
+        }
+
+        .btn-login:active {
+            transform: translateY(0);
+            box-shadow: 0 3px 12px var(--shadow);
+        }
+
+        .btn-forgot {
+            display: block;
+            width: 100%;
+            text-align: center;
+            margin-top: 14px;
+            background: none;
+            border: none;
+            font-family: 'Crimson Pro', serif;
+            font-size: 0.92rem;
+            color: var(--caramel);
+            cursor: pointer;
+            letter-spacing: 0.04em;
+            padding: 6px 0;
+            transition: color 0.2s, opacity 0.2s;
+            opacity: 0.8;
+            text-decoration: none;
+        }
+
+        .btn-forgot:hover {
+            color: var(--espresso);
+            opacity: 1;
+            text-decoration: underline;
+            text-underline-offset: 3px;
+        }
+
+        /* Paw print decoration */
+        .paw-deco {
+            position: absolute;
+            bottom: 28px;
+            right: 32px;
+            opacity: 0.08;
+            pointer-events: none;
+        }
+
+        /* Animation */
+        @keyframes fadeUp {
+            from { opacity: 0; transform: translateY(22px); }
+            to   { opacity: 1; transform: translateY(0); }
+        }
+
+        /* ── RESPONSIVE ── */
+        @media (max-width: 720px) {
+            .wrapper { flex-direction: column; }
+            .panel-logo {
+                width: 100%;
+                padding: 48px 24px 40px;
+                min-height: 280px;
+            }
+            .logo-img { width: 160px; }
+            .panel-login { width: 100%; padding: 40px 24px 56px; }
+        }
